@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { BlurFade } from "@/components/magic/blur-fade";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
-import { ResumeCard } from "@/components/portfolio/ResumeCard";
+import { SkillsSection } from "@/components/portfolio/SkillsSection";
+import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
+import { ProjectSearch } from "@/components/portfolio/ProjectSearch";
+import { ContactActions } from "@/components/portfolio/ContactActions";
 import { DATA } from "@/data/resume";
+import { GlassBadge } from "@/components/liquid-glass/glass-badge";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
+import { DeployButton } from "@/components/portfolio/DeployButton";
 
 function SectionTitle({ children }: { children: ReactNode }) {
 	return <h2 className="text-xl font-bold tracking-tight text-foreground">{children}</h2>;
@@ -28,18 +34,42 @@ export default function PortfolioPage() {
 								</p>
 							</div>
 							<div className="flex flex-wrap gap-3">
-								<Link
-									href="#contact"
-									className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+								<DeployButton />
+								<GlassButton
+									asChild
+									material="tinted"
+									className="bg-white/80 text-neutral-900 dark:bg-neutral-800 dark:text-white"
 								>
-									Fale comigo
-								</Link>
+									<Link href="#contact">Fale comigo</Link>
+								</GlassButton>
 							</div>
 						</div>
-						<Avatar className="h-24 w-24 border border-border sm:h-28 sm:w-28">
-							<AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-							<AvatarFallback>{DATA.initials}</AvatarFallback>
-						</Avatar>
+						<div className="flex w-full max-w-xs flex-col items-end gap-3">
+							<Avatar className="h-24 w-24 border border-border sm:h-28 sm:w-28">
+								<AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+								<AvatarFallback>{DATA.initials}</AvatarFallback>
+							</Avatar>
+							<div className="relative w-full overflow-hidden rounded-2xl">
+								<img
+									src="/projects/loja.png"
+									alt=""
+									aria-hidden="true"
+									className="h-32 w-full object-cover"
+								/>
+								<div className="absolute inset-0 flex items-center p-3">
+									<div className="relative w-full">
+										<GlassCard className="w-full bg-white/75 p-3 text-neutral-900 dark:bg-neutral-900/70 dark:text-white">
+											<p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Em destaque</p>
+											<p className="mt-1 text-lg font-bold">Loja.gg</p>
+											<p className="text-xs opacity-80">SaaS para servidores de jogos</p>
+										</GlassCard>
+										<GlassBadge className="absolute -right-1 -top-2 bg-cyan-500 text-white" tint={0.35}>
+											SaaS
+										</GlassBadge>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</section>
 			</BlurFade>
@@ -53,32 +83,19 @@ export default function PortfolioPage() {
 
 			<BlurFade delay={0.12} className="space-y-4">
 				<SectionTitle>Competências</SectionTitle>
-				<div className="flex flex-wrap gap-2">
-					{DATA.skills.map((skill) => (
-						<Badge
-							key={skill}
-							variant="outline"
-							className="rounded-md border-border bg-muted px-3 py-1 text-foreground"
-						>
-							{skill}
-						</Badge>
-					))}
-				</div>
+				<SkillsSection skills={DATA.skills} />
 			</BlurFade>
 
 			<section className="space-y-4">
 				<SectionTitle>Experiência</SectionTitle>
-				<div className="space-y-4">
-					{DATA.work.map((work, index) => (
-						<BlurFade key={`${work.company}-${work.start}`} delay={0.16 + index * 0.05}>
-							<ResumeCard {...work} />
-						</BlurFade>
-					))}
-				</div>
+				<BlurFade delay={0.16}>
+					<ExperienceSection items={DATA.work} />
+				</BlurFade>
 			</section>
 
 			<section id="projects" className="space-y-4">
 				<SectionTitle>Projetos</SectionTitle>
+				<ProjectSearch />
 				<div className="grid gap-4 md:grid-cols-2">
 					{DATA.projects.map((project, index) => (
 						<BlurFade key={project.title} delay={0.24 + index * 0.06}>
@@ -106,21 +123,7 @@ export default function PortfolioPage() {
 				<p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
 					Estou aberto a conversas sobre produtos, engenharia de software e oportunidades de alto impacto.
 				</p>
-				<div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-					{DATA.contact.social.map((item) => {
-						const Icon = item.icon;
-						return (
-							<Link
-								key={item.name}
-								href={item.url}
-								className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-foreground transition hover:bg-accent"
-							>
-								<Icon className="h-4 w-4" />
-								{item.name}
-							</Link>
-						);
-					})}
-				</div>
+				<ContactActions />
 			</section>
 		</main>
 	);

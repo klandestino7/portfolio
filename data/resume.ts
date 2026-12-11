@@ -22,9 +22,10 @@ export const DATA = {
 		"Engenheiro de software full-stack com quase uma década de experiência projetando e escalando arquiteturas orientadas a eventos, produtos SaaS multi-tenant e aplicações de alta performance. Minha experiência inclui backend, tecnologia financeira — roteamento de pagamentos e automação de split —, sistemas em tempo real e interfaces interativas. Levo produtos da concepção à produção, otimizo gargalos e tomo decisões de arquitetura alinhadas às necessidades do negócio. Também atuo com desenvolvimento de jogos e mods para GTA V e RedM.",
 	avatarUrl: "/profile.jpg",
 	skills: [
-		"TypeScript", "JavaScript", "Go", "Lua", "C#", "Node.js", "Next.js", "React", "Redux.js",
+		"TypeScript", "JavaScript", "Go", "Lua", "C#", "Python", "Node.js", "Next.js", "React", "Redux.js",
 		"Flutter", "Dart", "AngularJS", "jQuery", "HTML5", "CSS", "Unity3D", "MySQL", "MongoDB",
-		"PostgreSQL", "Redis", "Docker", "Microsserviços", "APIs em tempo real", "Game Development",
+		"PostgreSQL", "Redis", "Docker", "Git", "GitHub", "Arquitetura", "Banco de dados",
+		"Microsserviços", "APIs em tempo real", "Game Development",
 	],
 	navbar: [
 		{ href: "/", icon: Home, label: "Home" },
