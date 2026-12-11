@@ -12,10 +12,10 @@ export const projects = [
         image: '/projects/onve.png'
     },
     {
-        title: "HuskPay",
-        description: "Monetize e gerencie as vendas do seu servidor de forma automática",
-        link: "https://huskpay.com/",
-        image: '/projects/huskpay.png'
+        title: "Loja.gg",
+        description: "Plataforma para monetizar e automatizar entregas em servidores de jogos",
+        link: "https://loja.gg/",
+        image: '/projects/loja.png'
     },
     {
         title: "iRiffa",
